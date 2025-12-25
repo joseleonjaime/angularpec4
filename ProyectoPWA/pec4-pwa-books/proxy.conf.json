@@ -1,0 +1,18 @@
+{
+  "/openlibrary": {
+    "target": "https://openlibrary.org",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/openlibrary": ""
+    }
+  },
+  "/covers": {
+    "target": "https://covers.openlibrary.org",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/covers": ""
+    }
+  }
+}

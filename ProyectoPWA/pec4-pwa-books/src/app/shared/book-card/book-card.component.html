@@ -1,0 +1,27 @@
+<mat-card class="card" (click)="onClick()">
+
+  @if (coverUrl) {
+    <img
+      class="cover"
+      [src]="coverUrl"
+      alt="Portada del libro"
+    />
+  } @else {
+    <div class="no-cover">
+      Sin portada
+    </div>
+  }
+
+  <mat-card-title>
+    {{ book.title }}
+  </mat-card-title>
+
+  <mat-card-subtitle>
+    @if (book.authors && book.authors.length) {
+      {{ book.authors.join(', ') }}
+    } @else {
+      Autor desconocido
+    }
+  </mat-card-subtitle>
+
+</mat-card>

@@ -1,0 +1,51 @@
+<div class="topbar">
+  <h2>Book Explorer (Programming)</h2>
+
+  <div class="actions">
+    <button
+      mat-icon-button
+      (click)="setMode('cards')"
+      [disabled]="viewMode === 'cards'"
+      aria-label="Vista cards"
+      title="Vista cards"
+    >
+      <mat-icon>view_module</mat-icon>
+    </button>
+
+    <button
+      mat-icon-button
+      (click)="setMode('table')"
+      [disabled]="viewMode === 'table'"
+      aria-label="Vista tabla"
+      title="Vista tabla"
+    >
+      <mat-icon>table_rows</mat-icon>
+    </button>
+  </div>
+</div>
+
+@if (loading) {
+  <div class="center">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+  </div>
+} @else {
+  @if (errorMsg) {
+    <div class="error">
+      <p>{{ errorMsg }}</p>
+      <button mat-stroked-button (click)="loadBooks()">Reintentar</button>
+    </div>
+  } @else {
+    <div @fadeIn>
+      @if (viewMode === 'cards') {
+        <div class="grid">
+         @for (b of books; track b.id) {
+
+            <app-book-card [book]="b" (select)="openDetail($event)"></app-book-card>
+          }
+        </div>
+      } @else {
+        <app-book-grid [data]="books" (select)="openDetail($event)"></app-book-grid>
+      }
+    </div>
+  }
+}

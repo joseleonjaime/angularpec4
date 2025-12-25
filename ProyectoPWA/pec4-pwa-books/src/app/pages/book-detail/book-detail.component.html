@@ -1,0 +1,53 @@
+@if (loading) {
+  <div class="center">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+  </div>
+} @else {
+  @if (detail) {
+    <div class="header">
+      <h2>{{ detail.title }}</h2>
+
+      <button mat-stroked-button (click)="back()">
+        <mat-icon>arrow_back</mat-icon>
+        Volver
+      </button>
+    </div>
+
+    <img class="cover" [src]="detail.thumbnail" alt="Imagen del producto" />
+
+    <button mat-raised-button (click)="toggleAll()" class="toggle">
+      {{ showAll ? 'Ocultar detalles' : 'Mostrar todos los detalles' }}
+    </button>
+
+    @if (showAll) {
+      <mat-tab-group>
+        <mat-tab label="Info">
+          <div class="pad">
+            <p><strong>Categoría:</strong> {{ detail.category }}</p>
+            <p><strong>Marca:</strong> {{ detail.brand }}</p>
+            <p><strong>Precio:</strong> {{ detail.price }} €</p>
+            <p><strong>Rating:</strong> {{ detail.rating }}</p>
+            <p><strong>Stock:</strong> {{ detail.stock }}</p>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Descripción">
+          <div class="pad">
+            <p>{{ detail.description }}</p>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Imágenes">
+          <div class="images">
+            @for (img of detail.images; track img) {
+              <img class="thumb" [src]="img" alt="Imagen" />
+            }
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    }
+  } @else {
+    <p>No se ha podido cargar el detalle.</p>
+    <button mat-stroked-button (click)="back()">Volver</button>
+  }
+}
